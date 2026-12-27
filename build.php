@@ -5,7 +5,7 @@
  Копия build.php из aeronavtik/promolet-fr-osm (Чехия, 27.12.2026).
 
  php build.php border border.geojson border-cz.geojson
-     Из полигонов регионов (admin_level=6, ISO3166-2), выгруженных osmium, собирает границу страны одним
+     Из полигонов регионов (admin_level=4, ISO3166-2), выгруженных osmium, собирает границу страны одним
      мультиполигоном — для osmium extract.
 
  php build.php features filtered.geojsonseq out/
@@ -42,7 +42,7 @@ if ($mode === 'border') {
         $type = isset($f['geometry']['type']) ? $f['geometry']['type'] : '';
         $code = isset($p['ISO3166-2']) ? $p['ISO3166-2'] : '';
         $level = isset($p['admin_level']) ? (string) $p['admin_level'] : '';
-        if (! preg_match('/^CZ-\d{2}$/', $code) or $level !== '6' or (isset($p['boundary']) and $p['boundary'] !== 'administrative')) {
+        if (! preg_match('/^CZ-\d{2}$/', $code) or $level !== '4' or (isset($p['boundary']) and $p['boundary'] !== 'administrative')) {
             continue;
         }
         if ($type === 'Polygon') {

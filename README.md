@@ -4,7 +4,7 @@
 (список — `chains.json`), торговые центры и ориентиры (вокзалы, автовокзалы, рынки, радницы, больницы, почта, костёлы, музеи).
 
 Раз в неделю, в субботу вечером (запасной запуск — во вторник), GitHub Actions скачивает выгрузку Чехии с [Geofabrik](https://download.geofabrik.de/europe/czech-republic.html),
-отбирает нужные объекты утилитой [osmium](https://osmcode.org/osmium-tool/), обрезает по границе страны (14 краёв, admin_level=6),
+отбирает нужные объекты утилитой [osmium](https://osmcode.org/osmium-tool/), обрезает по границе страны (14 краёв, admin_level=4),
 `build.php` пишет файлы в формате ответа Overpass API (`food.json`, `other.json`, `places.json`, `meta.json`) и публикует их на GitHub Pages.
 Магазинам без номера дома дописывается адрес здания.
 

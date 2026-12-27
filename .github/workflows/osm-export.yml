@@ -84,7 +84,7 @@ jobs:
         run: |
           # Сначала отбор, потом обрезка: вырезать границу из всего файла долго и требует вдвое больше места на диске
           # Граница — регионы страны
-          osmium tags-filter cz.osm.pbf r/admin_level=6 -o border.osm.pbf --overwrite
+          osmium tags-filter cz.osm.pbf r/admin_level=4 -o border.osm.pbf --overwrite
           osmium export border.osm.pbf --geometry-types=polygon -f geojson -o border.geojson --overwrite
           php build.php border border.geojson border-cz.geojson
           osmium tags-filter cz.osm.pbf \
