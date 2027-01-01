@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prodejny v Česku z OpenStreetMap | data pro mapu Promolet.cz</title>
+<meta name="description" content="Supermarkety, drogerie, obchody s oblečením i elektronikou v Česku. Týdenní výběr z OpenStreetMap ve formátu JSON pro mapu prodejen Promolet.cz.">
+<link rel="canonical" href="https://aeronavtik.github.io/promolet-cz-osm/">
+<style>
+body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#222;max-width:46rem;margin:0 auto;padding:2rem 1.2rem;overflow-wrap:break-word}
+h1{font-size:1.6rem;line-height:1.3}
+h2{font-size:1.2rem;margin-top:2rem}
+code{background:#f2f2f2;padding:.1em .3em;border-radius:3px}
+a{color:#1d5c96}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:.45rem .8rem .45rem 0;border-bottom:1px solid #ddd}
+dt{margin-top:.6rem}
+dd{margin:0}
+footer{margin-top:3rem;font-size:.9rem;color:#666}
+</style>
+</head>
+<body>
+<h1>České prodejny z OpenStreetMap</h1>
+<p>Na stránce najdete soubory s prodejnami obchodních řetězců ve všech 14 krajích. Vycházíme z nich na
+<a href="https://promolet.cz/prodejny/">mapě prodejen Promolet.cz</a>, kde si lze najít nejbližší obchod a jeho otevírací dobu.</p>
+<p id="meta">Výběr se připravuje jednou týdně.</p>
+<h2>Přehled souborů</h2>
+<ul>
+<li><a href="food.json"><code>food.json</code></a>: potraviny, obchodní domy a nákupní centra</li>
+<li><a href="other.json"><code>other.json</code></a>: drogerie, oblečení, obuv, elektronika, nábytek, hračky, chovatelské potřeby</li>
+<li><a href="places.json"><code>places.json</code></a>: nádraží, obecní a městské úřady, pošty, nemocnice, tržiště, kostely a muzea</li>
+<li><a href="meta.json"><code>meta.json</code></a>: datum výběru a počty objektů</li>
+</ul>
+<h2>Podle čeho vybíráme</h2>
+<p>Do výběru patří nákupní centra a prodejny řetězců ze seznamu <code>chains.json</code>. Velkou část potravin tvoří venkovské prodejny COOP.
+Chybí-li u obchodu číslo domu, doplní se z budovy, ve které stojí, a chybějící obec podle hranic obcí. Data mají stejnou podobu
+jako odpověď Overpass API.</p>
+<h2>Našli jste chybu?</h2>
+<p>Opravte ji přímo v <a href="https://www.openstreetmap.org/">OpenStreetMap</a>. Po dalším týdenním výběru se oprava objeví i v těchto souborech.</p>
+<h2>O webu</h2>
+<p><a href="https://promolet.cz/">Promolet.cz</a> shromažďuje letáky obchodních řetězců v Česku. Zdrojový kód výběru: <a href="https://github.com/aeronavtik/promolet-cz-osm">github.com/aeronavtik/promolet-cz-osm</a>.</p>
+<footer>Data © <a href="https://www.openstreetmap.org/copyright">přispěvatelé OpenStreetMap</a>, licence ODbL.</footer>
+
+<script>
+fetch('meta.json').then(function (r) { return r.json(); }).then(function (m) {
+  var c = m.counts, n = function (x) { return x.toLocaleString('cs-CZ'); };
+  var D = new Date(m.generated).toLocaleDateString('cs-CZ'), F = n(c.food), O = n(c.other), P = n(c.places);
+  document.getElementById('meta').textContent = 'Poslední výběr: ' + D + '. Potraviny a nákupní centra: ' + F + ', ostatní prodejny: ' + O + ', orientační body: ' + P + '.';
+}).catch(function () {});
+</script>
+</body>
+</html>
